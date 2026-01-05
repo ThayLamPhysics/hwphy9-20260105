@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vật Lý 9 - Tuổi Trẻ & Ước Mơ - Thầy Lâm</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- MathJax Configuration -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            },
+            chtml: {
+                scale: 1
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts: Nutino (Body) & Pacifico/Amatic SC (Handwritten headers) -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Amatic+SC:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F7FA 100%); /* Sky gradient */
+            color: #334155;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        h1, h2, h3, .youth-font {
+            font-family: 'Amatic SC', cursive;
+            letter-spacing: 1px;
+        }
+
+        .dream-font {
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* Paper Plane Animation */
+        @keyframes fly {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+            20% { transform: translate(100px, -50px) rotate(10deg); }
+            40% { transform: translate(200px, 0px) rotate(-5deg); }
+            60% { transform: translate(300px, -80px) rotate(10deg); }
+            100% { transform: translate(500px, -20px) rotate(5deg); opacity: 0; }
+        }
+
+        .paper-plane {
+            position: absolute;
+            animation: fly 10s linear infinite;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        /* Cloud Animation */
+        @keyframes floatCloud {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(20px); }
+            100% { transform: translateX(0); }
+        }
+
+        .cloud {
+            animation: floatCloud 5s ease-in-out infinite;
+        }
+
+        /* Card Styles - Notebook Paper */
+        .notebook-card {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+            background-image: linear-gradient(#f1f5f9 1px, transparent 1px);
+            background-size: 100% 24px; /* Lines */
+        }
+        
+        .notebook-card::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #ef4444; /* Red margin line */
+            opacity: 0.2;
+        }
+
+        /* Tab Active Styles - Highlighter */
+        .active-tab {
+            color: #0284c7; /* Sky Blue 600 */
+            position: relative;
+        }
+        .active-tab::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-color: #fde047; /* Highlighter Yellow */
+            opacity: 0.5;
+            z-index: -1;
+            transform: skewX(-10deg);
+        }
+
+        .active-mobile-tab {
+            background-color: #f0f9ff; 
+            color: #0284c7;
+            border-left: 4px solid #0284c7;
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            font-family: 'Amatic SC', cursive;
+            font-size: 1.5rem;
+            background-color: #38bdf8;
+            color: white;
+            border-radius: 999px;
+            padding: 0.5rem 2rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 0 #0284c7; /* 3D effect */
+            border: 2px solid white;
+        }
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+        .btn-primary:hover {
+            background-color: #0ea5e9;
+        }
+
+        /* Blackboard container for Sims */
+        .blackboard {
+            background-color: #1e293b;
+            border: 8px solid #92400e; /* Wood frame */
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        /* Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            background: #fde047;
+            border: 3px solid #f59e0b;
+            border-radius: 50%;
+            margin-top: -8px;
+            cursor: pointer;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="flex flex-col relative">
+
+    <!-- Audio Player (Hidden) & Control -->
+    <audio id="bg-music" loop>
+        <source src="backgroudaudio.mp3" type="audio/mpeg">
+        Trình duyệt không hỗ trợ audio.
+    </audio>
+
+    <!-- Flying Paper Plane Decor -->
+    <div class="fixed top-20 left-0 text-white text-6xl paper-plane pointer-events-none" style="animation-duration: 15s; top: 15%;">
+        <i class="fas fa-paper-plane"></i>
+    </div>
+    <div class="fixed top-40 left-0 text-white text-4xl paper-plane pointer-events-none" style="animation-duration: 12s; animation-delay: 5s; top: 40%;">
+        <i class="fas fa-paper-plane"></i>
+    </div>
+
+    <!-- NAVIGATION -->
+    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 shadow-sm border-b-4 border-sky-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo / Title -->
+                <div class="flex items-center gap-3 cursor-pointer">
+                    <div class="bg-sky-100 p-2 rounded-full border-2 border-sky-400 text-sky-600 transform -rotate-6">
+                        <i class="fas fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold text-sky-600 dream-font">Lớp Học Thầy Lâm</h1>
+                        <p class="text-xs text-gray-500 font-bold tracking-widest uppercase">Vươn tới những ước mơ</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center space-x-6" id="desktop-nav">
+                    <button onclick="switchTab('tab-intro')" class="nav-btn text-xl font-bold text-gray-500 hover:text-sky-600 transition-all youth-font" data-target="tab-intro">Lời Nhắn</button>
+                    <button onclick="switchTab('tab-1')" class="nav-btn text-xl font-bold text-gray-500 hover:text-sky-600 transition-all youth-font" data-target="tab-1">Công Thức</button>
+                    <button onclick="switchTab('tab-2')" class="nav-btn text-xl font-bold text-gray-500 hover:text-sky-600 transition-all youth-font" data-target="tab-2">Nhiệt Năng</button>
+                    <button onclick="switchTab('tab-3')" class="nav-btn text-xl font-bold text-gray-500 hover:text-sky-600 transition-all youth-font" data-target="tab-3">Số Watt</button>
+                    <button onclick="switchTab('tab-quiz')" class="nav-btn text-xl font-bold text-red-500 hover:text-red-600 transition-all youth-font border-2 border-dashed border-red-300 px-4 py-1 rounded-full bg-red-50" data-target="tab-quiz">
+                        Kiểm Tra
+                    </button>
+                    
+                    <!-- Audio Toggle Button -->
+                    <button id="audio-btn" class="ml-4 w-10 h-10 rounded-full bg-yellow-300 hover:bg-yellow-400 text-yellow-800 shadow-md flex items-center justify-center transition-transform hover:scale-110" title="Bật/Tắt Nhạc">
+                        <i class="fas fa-volume-mute" id="audio-icon"></i>
+                    </button>
+                </nav>
+
+                <!-- Hamburger Button (Mobile) -->
+                <div class="flex items-center gap-4 lg:hidden">
+                    <button id="mobile-audio-btn" class="w-10 h-10 rounded-full bg-yellow-300 text-yellow-800 flex items-center justify-center">
+                        <i class="fas fa-volume-mute" id="mobile-audio-icon"></i>
+                    </button>
+                    <button id="hamburger-button" class="text-sky-500 hover:text-sky-700 focus:outline-none p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Slide-out Menu -->
+    <div id="mobile-menu" class="fixed inset-y-0 left-0 w-72 bg-white shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out z-50 lg:hidden flex flex-col border-r-4 border-sky-200">
+        <div class="p-6 flex justify-between items-center border-b border-gray-100 bg-sky-50">
+            <h2 class="text-2xl youth-font font-bold text-sky-700">Sổ Tay Vật Lý</h2>
+            <button id="close-menu-button" class="text-gray-400 hover:text-red-500">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+        <nav class="flex-1 px-4 py-6 space-y-3">
+            <button onclick="switchTab('tab-intro')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-lg text-gray-600 hover:bg-sky-50 transition-colors font-bold" data-target="tab-intro">
+                <i class="fas fa-comment-dots mr-3 text-sky-400"></i> Lời Nhắn
+            </button>
+            <button onclick="switchTab('tab-1')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-lg text-gray-600 hover:bg-sky-50 transition-colors font-bold" data-target="tab-1">
+                <i class="fas fa-bolt mr-3 text-yellow-400"></i> Công Thức
+            </button>
+            <button onclick="switchTab('tab-2')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-lg text-gray-600 hover:bg-sky-50 transition-colors font-bold" data-target="tab-2">
+                <i class="fas fa-fire mr-3 text-orange-400"></i> Nhiệt Năng
+            </button>
+            <button onclick="switchTab('tab-3')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-lg text-gray-600 hover:bg-sky-50 transition-colors font-bold" data-target="tab-3">
+                <i class="fas fa-tachometer-alt mr-3 text-green-400"></i> Ý Nghĩa Watt
+            </button>
+            <button onclick="switchTab('tab-quiz')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-lg text-red-500 bg-red-50 border border-red-200 transition-colors font-bold" data-target="tab-quiz">
+                <i class="fas fa-pen-alt mr-3"></i> Bài Kiểm Tra
+            </button>
+        </nav>
+    </div>
+    <div id="mobile-overlay" class="fixed inset-0 bg-sky-900/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-6xl mx-auto w-full px-4 py-12 sm:px-6 relative z-10">
+        
+        <!-- Clouds Decor -->
+        <div class="absolute -top-10 -left-20 text-white opacity-40 text-9xl cloud select-none pointer-events-none"><i class="fas fa-cloud"></i></div>
+        <div class="absolute top-20 -right-20 text-white opacity-60 text-8xl cloud select-none pointer-events-none" style="animation-delay: 2s"><i class="fas fa-cloud"></i></div>
+
+        <!-- TAB: GIỚI THIỆU -->
+        <section id="tab-intro" class="tab-content block">
+            <div class="notebook-card p-10 transform rotate-1 transition-transform hover:rotate-0">
+                <!-- Sticker Decor -->
+                <div class="absolute -top-4 -right-4 text-yellow-400 text-6xl transform rotate-12 drop-shadow-md"><i class="fas fa-sun"></i></div>
+
+                <div class="flex flex-col md:flex-row gap-12 items-center relative z-10">
+                    <div class="md:w-1/3 text-center">
+                        <h2 class="text-4xl text-sky-600 youth-font font-bold mb-2">Thầy Lâm</h2>
+                        <div class="text-gray-400 font-bold text-sm bg-sky-50 inline-block px-3 py-1 rounded-full">Người "thắp lửa" đam mê</div>
+                    </div>
+                    <div class="md:w-2/3">
+                        <h3 class="text-3xl font-bold text-slate-700 mb-6 dream-font text-sky-500">"Gửi những chàng trai, cô gái năm ấy..."</h3>
+                        <p class="text-lg text-slate-600 mb-4 leading-relaxed font-semibold">
+                            Các em có biết không? Dòng điện cũng giống như nhiệt huyết của tuổi trẻ vậy. 
+                            Nếu chúng ta có <strong>áp lực (U)</strong> đủ lớn từ những ước mơ, và một <strong>nguồn năng lượng (I)</strong> dồi dào, chúng ta sẽ tạo ra một <strong>công suất (P)</strong> mạnh mẽ để chinh phục mọi thử thách!
+                        </p>
+                        <p class="text-slate-600 mb-6 font-semibold">
+                            Đừng ngại tỏa sáng, dù là một bóng đèn nhỏ hay một ngôi sao lớn. Hãy cùng thầy khám phá sức mạnh bên trong các em qua bài học hôm nay nhé!
+                        </p>
+                        <div class="text-center md:text-left">
+                            <button onclick="startLearning()" class="btn-primary">
+                                Cùng chạy về phía mặt trời! <i class="fas fa-running ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 1: KHÁI NIỆM & CÔNG THỨC -->
+        <section id="tab-1" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Theory Note -->
+                <div class="notebook-card p-8">
+                    <div class="absolute -top-3 -left-3 bg-red-400 text-white px-4 py-1 rounded shadow transform -rotate-3 font-bold font-mono">GHI CHÚ</div>
+                    
+                    <h2 class="text-3xl text-sky-600 mb-6 mt-4 youth-font font-bold border-b-2 border-sky-100 pb-2">
+                        1. Công Suất Điện Là Gì?
+                    </h2>
+                    <p class="mb-4 text-slate-600 text-lg">
+                        Là tốc độ tiêu thụ năng lượng của "tuổi trẻ" (mạch điện). Chạy càng nhanh, làm càng nhiều việc, công suất càng lớn!
+                    </p>
+                    
+                    <div class="my-6 p-6 bg-yellow-50 border-2 border-yellow-200 rounded-xl relative transform rotate-1">
+                        <!-- Tape element -->
+                        <div class="absolute -top-3 left-1/2 w-24 h-6 bg-yellow-200/50 transform -translate-x-1/2 rotate-2"></div>
+                        
+                        <p class="text-center font-bold text-yellow-600 mb-2 uppercase tracking-wide">Công Thức Quan Trọng</p>
+                        <p class="text-center text-5xl my-2 dream-font text-sky-500 drop-shadow-sm">
+                            $$P = U \cdot I$$
+                        </p>
+                    </div>
+                    <ul class="text-slate-500 space-y-3 font-semibold text-sm ml-4">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> $P$: Công suất (Watt - W)</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> $U$: Hiệu điện thế (Vôn - V)</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> $I$: Cường độ dòng (Ampe - A)</li>
+                    </ul>
+                </div>
+
+                <!-- Simulation 1 -->
+                <div class="blackboard p-6 relative">
+                    <div class="absolute top-0 right-0 p-2 text-gray-400 text-sm font-mono">Phòng Thí Nghiệm</div>
+                    <h3 class="text-2xl youth-font font-bold mb-4 text-center text-yellow-300">Thí Nghiệm: Bóng Đèn Ước Mơ</h3>
+                    
+                    <div class="flex justify-center mb-6">
+                        <svg width="300" height="200" viewBox="0 0 300 200">
+                            <!-- Chalk Drawing Style Wires -->
+                            <path d="M 50 150 L 50 50 L 250 50 L 250 150" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-dasharray="2000" stroke-dashoffset="0"/>
+                            
+                            <!-- Electrons -->
+                            <circle id="electron" cx="0" cy="0" r="4" fill="#fde047">
+                                <animateMotion id="electron-anim" dur="2s" repeatCount="indefinite" path="M 50 150 L 50 50 L 250 50 L 250 150" />
+                            </circle>
+
+                            <!-- Battery -->
+                            <g transform="translate(130, 140)">
+                                <rect x="-10" y="0" width="60" height="30" fill="none" stroke="white" stroke-width="2"/>
+                                <text x="20" y="20" text-anchor="middle" font-size="14" fill="white" font-family="cursive">Pin</text>
+                            </g>
+
+                            <!-- Bulb -->
+                            <g transform="translate(150, 50)">
+                                <circle id="bulb-glass" cx="0" cy="0" r="25" fill="none" stroke="white" stroke-width="2"/>
+                                <path d="M -10 25 L -5 0 L 0 -10 L 5 0 L 10 25" fill="none" stroke="white" stroke-width="2"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="bg-gray-800 p-4 rounded-lg border border-gray-600">
+                        <div class="flex items-center justify-between mb-4">
+                            <label class="text-xs text-sky-300 font-bold uppercase">Điện Áp (U): <span id="val-u-1" class="text-white">12V</span></label>
+                            <input type="range" id="input-u-1" min="0" max="24" value="12" class="w-1/2">
+                        </div>
+                        <div class="flex items-center justify-between mb-4">
+                            <label class="text-xs text-green-300 font-bold uppercase">Cường Độ (I): <span id="val-i-1" class="text-white">2A</span></label>
+                            <input type="range" id="input-i-1" min="0" max="5" step="0.5" value="2" class="w-1/2">
+                        </div>
+                        <div class="text-center">
+                            <p class="text-gray-400 text-xs">KẾT QUẢ P = U.I</p>
+                            <p id="result-p-1" class="text-3xl text-yellow-400 font-bold dream-font">24 W</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: BIẾN ĐỔI (Định Luật Ôm) -->
+        <section id="tab-2" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Theory -->
+                <div class="notebook-card p-8">
+                    <div class="absolute -top-3 -right-3 bg-blue-400 text-white px-4 py-1 rounded shadow transform rotate-3 font-bold font-mono">LƯU Ý</div>
+
+                    <h2 class="text-3xl text-sky-600 mb-6 mt-4 youth-font font-bold border-b-2 border-sky-100 pb-2">
+                        2. Nhiệt Huyết (Nhiệt Năng)
+                    </h2>
+                    <p class="mb-4 text-slate-600">
+                        Khi dòng điện gặp "khó khăn" (điện trở R), nó sẽ tỏa nhiệt. Giống như khi ta nỗ lực vượt qua thử thách, ta sẽ "nóng" lên!
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
+                        <div class="bg-blue-50 p-4 rounded-xl border-2 border-blue-100 text-center">
+                            <p class="text-xs font-bold text-blue-400 mb-2 uppercase">Mắc Nối Tiếp</p>
+                            <p class="font-bold text-2xl text-slate-700 mb-2">$$P = I^2 \cdot R$$</p>
+                        </div>
+                        <div class="bg-orange-50 p-4 rounded-xl border-2 border-orange-100 text-center">
+                            <p class="text-xs font-bold text-orange-400 mb-2 uppercase">Mắc Song Song</p>
+                            <p class="font-bold text-2xl text-slate-700 mb-2">$$P = \frac{U^2}{R}$$</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation 2 -->
+                <div class="blackboard p-6 relative">
+                    <h3 class="text-2xl youth-font font-bold mb-4 text-center text-orange-300">Dây Dẫn Tỏa Nhiệt</h3>
+                    
+                    <div class="flex justify-center mb-6 relative">
+                        <svg width="300" height="200" viewBox="0 0 300 200">
+                            <!-- Chalk Coil -->
+                            <path id="heater-coil-main" d="M 30 150 L 50 100 L 70 150 L 90 100 L 110 150 L 130 100 L 150 150 L 170 100 L 190 150 L 210 100 L 230 150 L 250 100 L 270 150" 
+                              fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            
+                            <!-- Heat waves (Drawn style) -->
+                            <g id="heat-waves-group" opacity="0">
+                                <path d="M 100 80 Q 110 60 120 80" stroke="orange" stroke-width="2" fill="none">
+                                    <animate attributeName="d" values="M 100 80 Q 110 60 120 80; M 100 60 Q 110 40 120 60" dur="1s" repeatCount="indefinite" />
+                                    <animate attributeName="opacity" values="1;0" dur="1s" repeatCount="indefinite" />
+                                </path>
+                                <path d="M 150 80 Q 160 60 170 80" stroke="orange" stroke-width="2" fill="none">
+                                    <animate attributeName="d" values="M 150 80 Q 160 60 170 80; M 150 60 Q 160 40 170 60" dur="1.2s" repeatCount="indefinite" />
+                                    <animate attributeName="opacity" values="1;0" dur="1.2s" repeatCount="indefinite" />
+                                </path>
+                                <path d="M 200 80 Q 210 60 220 80" stroke="orange" stroke-width="2" fill="none">
+                                    <animate attributeName="d" values="M 200 80 Q 210 60 220 80; M 200 60 Q 210 40 220 60" dur="0.8s" repeatCount="indefinite" />
+                                    <animate attributeName="opacity" values="1;0" dur="0.8s" repeatCount="indefinite" />
+                                </path>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="bg-gray-800 p-4 rounded-lg border border-gray-600">
+                        <div class="flex items-center justify-between mb-4">
+                            <label class="text-xs text-gray-300 font-bold uppercase">Điện Trở (R): <span id="val-r-2" class="text-white">10Ω</span></label>
+                            <input type="range" id="input-r-2" min="5" max="50" value="10" class="w-1/2">
+                        </div>
+                        <div class="flex items-center justify-between mb-4">
+                            <label class="text-xs text-blue-300 font-bold uppercase">Cường Độ (I): <span id="val-i-2" class="text-white">2A</span></label>
+                            <input type="range" id="input-i-2" min="0" max="10" step="0.5" value="2" class="w-1/2">
+                        </div>
+                        <div class="text-center">
+                            <p class="text-gray-400 text-xs">NHIỆT TỎA RA</p>
+                            <p id="result-p-2" class="text-3xl text-orange-400 font-bold dream-font">40 W</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: Ý NGHĨA SỐ WATT -->
+        <section id="tab-3" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Theory -->
+                <div class="notebook-card p-8">
+                    <h2 class="text-3xl text-sky-600 mb-6 mt-4 youth-font font-bold border-b-2 border-sky-100 pb-2">
+                        3. Đọc Nhãn Dán Thiết Bị
+                    </h2>
+                    <div class="mb-6 space-y-4">
+                        <p class="text-slate-600">Ví dụ trên nồi cơm điện ghi: <strong>220V - 1000W</strong></p>
+                        
+                        <div class="flex items-center gap-4 bg-sky-50 p-3 rounded-lg border border-sky-100">
+                            <div class="bg-yellow-400 text-white font-bold px-3 py-1 rounded-full shadow text-sm">220V</div>
+                            <div class="text-sm text-slate-600"><strong>Hiệu điện thế định mức:</strong> Phải cắm đúng thì mới an toàn.</div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4 bg-sky-50 p-3 rounded-lg border border-sky-100">
+                            <div class="bg-orange-400 text-white font-bold px-3 py-1 rounded-full shadow text-sm">1000W</div>
+                            <div class="text-sm text-slate-600"><strong>Công suất định mức:</strong> Sức mạnh tối đa của thiết bị.</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-green-50 border-l-4 border-green-400 p-4">
+                        <p class="font-bold text-green-600 mb-2 uppercase text-xs">Tính Tiền Điện</p>
+                        <p class="text-center font-bold text-2xl text-slate-700 my-2">$$A = P \cdot t$$</p>
+                        <p class="text-xs text-slate-500 mt-2 text-center italic">
+                            1 số điện = 1 kWh (1000W chạy trong 1 giờ).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Simulation 3: Meter -->
+                <div class="blackboard p-6 relative">
+                    <h3 class="text-2xl youth-font font-bold mb-4 text-center text-green-300">Đồng Hồ Điện Nhà Mình</h3>
+                    
+                    <div class="flex justify-center mb-6">
+                        <svg width="240" height="280" viewBox="0 0 240 280">
+                            <rect x="20" y="20" width="200" height="240" rx="10" fill="none" stroke="white" stroke-width="2"/>
+                            
+                            <!-- Screen -->
+                            <rect x="50" y="50" width="140" height="60" fill="none" stroke="white" stroke-width="1"/>
+                            <text id="kwh-display" x="120" y="90" text-anchor="middle" font-family="monospace" font-size="28" fill="#4ade80">0000</text>
+                            
+                            <!-- Disc -->
+                            <circle cx="120" cy="170" r="50" fill="none" stroke="white" stroke-width="2"/>
+                            <g id="meter-disc-group">
+                                <line x1="120" y1="120" x2="120" y2="130" stroke="red" stroke-width="4"/>
+                                <circle cx="120" cy="170" r="5" fill="white"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="bg-gray-800 p-4 rounded-lg border border-gray-600">
+                        <div class="grid grid-cols-3 gap-3 mb-4">
+                            <button class="device-btn p-2 bg-gray-700 hover:bg-sky-600 text-gray-300 hover:text-white rounded transition-colors flex flex-col items-center gap-1 group" data-power="50">
+                                <i class="fas fa-fan text-xl"></i>
+                                <span class="text-[10px] font-bold">Quạt (50W)</span>
+                            </button>
+                            <button class="device-btn p-2 bg-gray-700 hover:bg-sky-600 text-gray-300 hover:text-white rounded transition-colors flex flex-col items-center gap-1 group" data-power="300">
+                                <i class="fas fa-desktop text-xl"></i>
+                                <span class="text-[10px] font-bold">Máy Tính (300W)</span>
+                            </button>
+                            <button class="device-btn p-2 bg-gray-700 hover:bg-sky-600 text-gray-300 hover:text-white rounded transition-colors flex flex-col items-center gap-1 group" data-power="2000">
+                                <i class="fas fa-temperature-high text-xl"></i>
+                                <span class="text-[10px] font-bold">Bếp (2kW)</span>
+                            </button>
+                        </div>
+                        <div class="text-center">
+                            <span class="text-gray-400 text-xs uppercase">Công Suất Đang Dùng</span>
+                            <p id="current-load" class="text-green-400 font-mono text-xl font-bold">0 W</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: KIỂM TRA -->
+        <section id="tab-quiz" class="tab-content hidden">
+            <div class="bg-white rounded-xl shadow-xl overflow-hidden border-4 border-red-200">
+                <div class="bg-red-50 p-4 border-b border-red-100 flex justify-between items-center">
+                    <h2 class="text-2xl font-bold text-red-500 youth-font flex items-center">
+                        <i class="fas fa-pencil-alt mr-2"></i> Bài Kiểm Tra 15 Phút
+                    </h2>
+                    <span class="text-xs font-bold text-red-500 bg-white px-3 py-1 rounded-full border border-red-200 shadow-sm">Cố lên nhé!</span>
+                </div>
+                <div class="w-full h-[600px] bg-gray-50 relative">
+                     <!-- Doodle background -->
+                    <div class="absolute inset-0 opacity-5" style="background-image: url('data:image/svg+xml,%3Csvg width=\'20\' height=\'20\' viewBox=\'0 0 20 20\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23000000\' fill-opacity=\'1\' fill-rule=\'evenodd\'%3E%3Ccircle cx=\'3\' cy=\'3\' r=\'3\'/%3E%3Ccircle cx=\'13\' cy=\'13\' r=\'3\'/%3E%3C/g%3E%3C/svg%3E');"></div>
+                    
+                    <iframe src="test.html" class="w-full h-full border-0 relative z-10" title="Bài kiểm tra Vật Lý">
+                        Trình duyệt của bạn không hỗ trợ Iframe.
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // --- AUDIO LOGIC ---
+        const audio = document.getElementById('bg-music');
+        const audioBtn = document.getElementById('audio-btn');
+        const audioIcon = document.getElementById('audio-icon');
+        const mobileAudioBtn = document.getElementById('mobile-audio-btn');
+        const mobileAudioIcon = document.getElementById('mobile-audio-icon');
+        let isPlaying = false;
+
+        function toggleAudio() {
+            if (isPlaying) {
+                audio.pause();
+                audioIcon.classList.remove('fa-volume-up');
+                audioIcon.classList.add('fa-volume-mute');
+                mobileAudioIcon.classList.remove('fa-volume-up');
+                mobileAudioIcon.classList.add('fa-volume-mute');
+            } else {
+                audio.play().catch(e => console.log("Audio play failed (user interaction needed): ", e));
+                audioIcon.classList.remove('fa-volume-mute');
+                audioIcon.classList.add('fa-volume-up');
+                mobileAudioIcon.classList.remove('fa-volume-mute');
+                mobileAudioIcon.classList.add('fa-volume-up');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Function to start learning and play audio
+        function startLearning() {
+            switchTab('tab-1');
+            if (!isPlaying) {
+                toggleAudio();
+            }
+        }
+
+        audioBtn.addEventListener('click', toggleAudio);
+        mobileAudioBtn.addEventListener('click', toggleAudio);
+
+        // --- 1. TAB & NAVIGATION LOGIC ---
+        function switchTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('block');
+            });
+
+            const target = document.getElementById(tabId);
+            target.classList.remove('hidden');
+            target.classList.add('block');
+            
+            const desktopButtons = document.querySelectorAll('#desktop-nav .nav-btn');
+            desktopButtons.forEach(btn => {
+                btn.classList.remove('active-tab');
+                if (btn.getAttribute('data-target') === tabId) {
+                    btn.classList.add('active-tab');
+                }
+            });
+
+            const mobileButtons = document.querySelectorAll('.mobile-nav-btn');
+            mobileButtons.forEach(btn => {
+                btn.classList.remove('active-mobile-tab');
+                if (btn.getAttribute('data-target') === tabId) {
+                    btn.classList.add('active-mobile-tab');
+                }
+            });
+
+            closeMenu();
+        }
+
+        const hamburgerBtn = document.getElementById('hamburger-button');
+        const closeMenuBtn = document.getElementById('close-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const overlay = document.getElementById('mobile-overlay');
+
+        function openMenu() {
+            mobileMenu.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        }
+
+        hamburgerBtn.addEventListener('click', openMenu);
+        closeMenuBtn.addEventListener('click', closeMenu);
+        overlay.addEventListener('click', closeMenu);
+
+        switchTab('tab-intro');
+
+
+        // --- 3. SIMULATION LOGIC (Adjusted for Blackboard style) ---
+
+        /* Sim 1: Bulb */
+        const inputU1 = document.getElementById('input-u-1');
+        const inputI1 = document.getElementById('input-i-1');
+        const valU1 = document.getElementById('val-u-1');
+        const valI1 = document.getElementById('val-i-1');
+        const resultP1 = document.getElementById('result-p-1');
+        const bulbGlass = document.getElementById('bulb-glass');
+        const electronAnim = document.getElementById('electron-anim');
+
+        function updateSim1() {
+            const u = parseFloat(inputU1.value);
+            const i = parseFloat(inputI1.value);
+            const p = u * i;
+
+            valU1.textContent = u + 'V';
+            valI1.textContent = i + 'A';
+            resultP1.textContent = p.toFixed(1) + ' W';
+
+            // Bulb Glow: Yellow Fill opacity
+            let opacity = Math.min(1, p / 80);
+            if (p < 1) {
+                bulbGlass.setAttribute('fill', 'none');
+            } else {
+                bulbGlass.setAttribute('fill', `rgba(253, 224, 71, ${opacity})`); // Yellow
+            }
+            
+            // Electron speed
+            if (i > 0) {
+                let dur = 2 / i; 
+                electronAnim.setAttribute('dur', dur + 's');
+            }
+        }
+
+        inputU1.addEventListener('input', updateSim1);
+        inputI1.addEventListener('input', updateSim1);
+        
+        /* Sim 2: Heater */
+        const inputR2 = document.getElementById('input-r-2');
+        const inputI2 = document.getElementById('input-i-2');
+        const valR2 = document.getElementById('val-r-2');
+        const valI2 = document.getElementById('val-i-2');
+        const resultP2 = document.getElementById('result-p-2');
+        const heaterCoilMain = document.getElementById('heater-coil-main');
+        const heatWavesGroup = document.getElementById('heat-waves-group');
+
+        function updateSim2() {
+            const r = parseFloat(inputR2.value);
+            const i = parseFloat(inputI2.value);
+            const p = i * i * r;
+
+            valR2.textContent = r + 'Ω';
+            valI2.textContent = i + 'A';
+            resultP2.textContent = p.toFixed(1) + ' W';
+
+            // White -> Orange -> Red
+            if (p < 10) heaterCoilMain.setAttribute('stroke', 'white');
+            else {
+                // simple calc for orange intensity
+                heaterCoilMain.setAttribute('stroke', '#fb923c'); // Orange-400
+            }
+            
+            let waveOpacity = Math.min(1, p / 100);
+            heatWavesGroup.setAttribute('opacity', waveOpacity);
+        }
+
+        inputR2.addEventListener('input', updateSim2);
+        inputI2.addEventListener('input', updateSim2);
+
+        /* Sim 3: Meter */
+        const deviceBtns = document.querySelectorAll('.device-btn');
+        const currentLoadDisplay = document.getElementById('current-load');
+        const meterDiscGroup = document.getElementById('meter-disc-group');
+        let currentPower = 0;
+        let rotationAngle = 0;
+
+        deviceBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                deviceBtns.forEach(b => {
+                    b.classList.remove('bg-sky-600', 'text-white');
+                    b.classList.add('bg-gray-700', 'text-gray-300');
+                });
+                btn.classList.remove('bg-gray-700', 'text-gray-300');
+                btn.classList.add('bg-sky-600', 'text-white');
+                
+                currentPower = parseInt(btn.getAttribute('data-power'));
+                currentLoadDisplay.textContent = currentPower + ' W';
+            });
+        });
+
+        function animateMeter() {
+            const speed = currentPower / 50; 
+            rotationAngle += speed;
+            meterDiscGroup.setAttribute('transform', `rotate(${rotationAngle}, 120, 170)`);
+            requestAnimationFrame(animateMeter);
+        }
+        
+        animateMeter();
+
+    </script>
+</body>
+</html>
